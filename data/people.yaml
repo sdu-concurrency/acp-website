@@ -1,5 +1,6 @@
 faculty:
-  - name: Matteo Acclavio
+  - id: macclavio
+    name: Matteo Acclavio
     role: Assistant Professor
     dblp: 182/1948
     gscholar: R5Oy8AIAAAAJ
@@ -353,6 +354,11 @@ phdstudents:
     photo: /images/people/mdwalker-p.jpg
     email: markwalker@imada.sdu.dk
     forge: https://codeberg.org/zlqrvx
+  - name: Jonas Rousseau-Morvan
+    role: PhD Student
+    id: jrm
+    photo: /images/people/jrousseau-morvan-p.jpg
+    email: jonm@imada.sdu.dk
 taps:
   - name: Narongrit Unwerawattana
     role: Scientific Software Developer
