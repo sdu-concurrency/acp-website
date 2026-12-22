@@ -1,0 +1,18 @@
+{{< page-container.html}}
+{{$title}}Publications{{/title}}
+{{$content}}
+{{#publications}}
+<p><i>(Publications on this webpage were queried from
+<a href="https://dblp.org/" rel="alternate external" target="_blank">DBLP</a> on
+{{date}}.)</i></p>
+<ul>
+{{#items}}
+  <li>
+    {{#link}}<a href={{.}}>{{/link}}<b>{{title}}</b>{{#link}}</a>{{/link}}
+    {{#authors}}{{.}}, {{/authors}}{{#venue}}{{.}} {{/venue}}({{year}}).
+  </li>
+{{/items}}
+</ul>
+{{/publications}}
+{{/content}}
+{{/page-container.html}}

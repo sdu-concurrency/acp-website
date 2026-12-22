@@ -1,6 +1,7 @@
 lib/
 packages/
 node_modules/
+data/dist/
 web/css/dist/
 .DS_Store
 ._*

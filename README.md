@@ -24,6 +24,8 @@ If you make changes to the site, you'll need to re-run the "build" and "run" com
 
 # Build
 
+We assume `npm`, `python`, and `yq` to be available on `PATH`.
+
 ```sh
 # You need this only once to install dependencies, and then once every time you update dependencies in package.json
 npm install
