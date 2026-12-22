@@ -13,7 +13,7 @@
   "license": "MIT",
   "scripts": {
     "install": "jpm install",
-    "build": "tailwindcss -i ./web/css/src/main.css -o ./web/css/dist/main.css --minify",
+    "build": "./scripts/publications.py; tailwindcss -i ./web/css/src/main.css -o ./web/css/dist/main.css --minify",
     "css-watch": "tailwindcss -i ./web/css/src/main.css -o ./web/css/dist/main.css --watch"
   },
   "jolie": {

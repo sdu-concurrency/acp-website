@@ -35,6 +35,22 @@ type NewsData {
 	}
 }
 
+type Publication {
+	title: string
+	authors*: string
+  venue: string | void
+  year: int
+	link: string | void
+}
+
+/// Type of the data needed by publications.html
+type PublicationsData {
+		publications {
+      date: string
+      items*: Publication
+    }
+}
+
 /// Type of the data needed by /research/index.html
 type ResearchIndexData {
 	grants {
@@ -74,6 +90,9 @@ RequestResponse:
 
 	/// Gets the data needed by the news.html page
 	news( void )( NewsData ),
+
+	/// Gets the data needed by the news.html page
+	publications( void )( PublicationsData ),
 
 	/// Gets the data needed by the seminar pages
 	seminar( void )( SeminarData ),
@@ -131,6 +150,7 @@ service Main {
 		global.dataBindings.("/index.html") = "index"
 		global.dataBindings.("/research/index.html") = "researchIndex"
 		global.dataBindings.("/news.html") = "news"
+		global.dataBindings.("/publications.html") = "publications"
 		global.dataBindings.("/seminar/index.html") = "seminar"
 		global.dataBindings.("/seminar/index.xml") = "seminar"
 		global.dataBindings.("/seminar/index.ics") = "seminar"
@@ -207,6 +227,10 @@ service Main {
              	item.datetime = s.result[0]
 				render@commonMark( item.text )( item.text )
 			}
+		} ]
+
+		[ publications()( response ) {
+			readFile@file( { filename = "data/dist/publications.json", format = "json" } )( response.publications )
 		} ]
 
 		[ seminar()( response ) {
